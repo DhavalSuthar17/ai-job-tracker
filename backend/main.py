@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 
 app = FastAPI()
@@ -12,8 +12,6 @@ jobs = [{"id" : 1, "company": "Tech Corp", "role" : "Software Engineer", "status
 def home():
     return {"message" : "Ai job Tracker is running"}
 
-
-
 @app.get("/jobs")
 def return_jobs():
     return jobs
@@ -23,4 +21,7 @@ def return_job(job_id : int):
     for job in jobs:
         if job["id"] == job_id:
             return job
+    raise HTTPException(status_code=404, detail="Job not found")
+        
+
 
