@@ -5,7 +5,7 @@ ORDER BY jobs DESC;
 
 
 
-SELECT jobs.company, COUNT(interviews) AS interviews
+SELECT jobs.company, COUNT(interviews.id) AS interviews
 FROM jobs
 LEFT JOIN interviews ON jobs.id = interviews.job_id
 GROUP BY jobs.id
