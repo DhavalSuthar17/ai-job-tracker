@@ -23,5 +23,5 @@ ORDER BY jobs.id;
 SELECT jobs.company, jobs.role
 FROM jobs
 LEFT JOIN interviews ON jobs.id = interviews.job_id
-WHERE interviews.job_id IS NULL;
-
+WHERE interviews.job_id IS NULL
+ORDER BY jobs.id;
