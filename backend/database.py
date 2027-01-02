@@ -22,3 +22,7 @@ def create_job(job):
 def update_status(job_id, status):
     with psycopg.connect(database_url,row_factory=dict_row) as conn:
         return conn.execute("UPDATE jobs SET status = %s WHERE id = %s RETURNING *", (status, job_id)).fetchone()
+
+def delete_job(job_id):
+    with psycopg.connect(database_url, row_factory=dict_row) as conn:
+        return conn.execute("DELETE FROM jobs WHERE id = %s RETURNING *", (job_id,)).fetchone()
