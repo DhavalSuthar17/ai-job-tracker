@@ -1,14 +1,18 @@
 from fastapi import FastAPI, HTTPException
-from database import get_job,get_jobs,create_job
+from database import get_job,get_jobs,create_job, update_status
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 
+Status = Literal["Saved", "Applied", "Interview Scheduled", "Offer Received", "Rejected"]
 class JobIn(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     company: str = Field(min_length=1, max_length=100)
     role: str = Field(min_length=1, max_length=100)
-    status : Literal["Saved", "Applied", "Interview Scheduled", "Offer Received", "Rejected"]= "Applied" 
+    status : Status = "Applied"
+
+class JobStatus(BaseModel):
+    status : Status
 
 
 app = FastAPI()
@@ -32,6 +36,13 @@ def return_job(job_id : int):
 @app.post("/jobs", status_code=201)
 def add_job(job : JobIn):
     return create_job(job)
+
+@app.patch("/jobs/{job_id}")
+def update_job(job_id: int, status: JobStatus):
+    updated_job = update_status(job_id, status)
+    if updated_job:
+        return updated_job
+    raise HTTPException(status_code=404, detail="Job not found")
         
 
 

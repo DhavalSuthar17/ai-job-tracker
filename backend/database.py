@@ -18,4 +18,7 @@ def get_job(job_id):
 def create_job(job):
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
         return conn.execute("INSERT INTO jobs (company, role, status) VALUES (%s, %s, %s) RETURNING *", (job.company, job.role, job.status)).fetchone()
-   
+
+def update_status(job_id, status):
+    with psycopg.connect(database_url,row_factory=dict_row) as conn:
+        return conn.execute("UPDATE jobs SET status = %s WHERE id = %s RETURNING *", (status.status, job_id)).fetchone()
