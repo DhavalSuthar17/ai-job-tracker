@@ -14,4 +14,8 @@ def get_jobs():
 def get_job(id):
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
         return conn.execute("SELECT * FROM jobs WHERE id = %s", (id,)).fetchone()
+
+def create_job(job):
+    with psycopg.connect(database_url, row_factory=dict_row) as conn:
+        return conn.execute("INSERT INTO jobs (company, role, status) VALUES (%s, %s, %s) RETURNING *", (job.company, job.role, job.status)).fetchone()
    

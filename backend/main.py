@@ -1,5 +1,11 @@
 from fastapi import FastAPI, HTTPException
-from database import get_job,get_jobs
+from database import get_job,get_jobs,create_job
+from pydantic import BaseModel
+
+class JobIn(BaseModel):
+    company: str
+    role: str
+    status : str
 
 
 app = FastAPI()
@@ -19,6 +25,10 @@ def return_job(job_id : int):
     if job:
         return job
     raise HTTPException(status_code=404, detail="Job not found")
+
+@app.post("/jobs", status_code=201)
+def add_job(job : JobIn):
+    return create_job(job)
         
 
 
