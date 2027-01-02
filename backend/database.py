@@ -7,8 +7,10 @@ from psycopg.rows import dict_row
 load_dotenv()
 database_url = os.getenv("DATABASE_URL")
 
-def get_jobs():
+def get_jobs(status):
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
+        if status:
+            return conn.execute("SELECT * FROM jobs WHERE status = %s ORDER BY id;", (status,)).fetchall()
         return conn.execute("SELECT * FROM jobs ORDER BY id;").fetchall()
 
 def get_job(job_id):

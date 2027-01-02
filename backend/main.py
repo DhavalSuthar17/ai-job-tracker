@@ -23,8 +23,8 @@ def home():
     return {"message" : "Ai job Tracker is running"}
 
 @app.get("/jobs")
-def return_jobs():
-    return get_jobs()
+def return_jobs(status: Status | None = None):
+    return get_jobs(status)
     
 
 @app.get("/jobs/{job_id}")
