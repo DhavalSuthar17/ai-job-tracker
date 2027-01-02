@@ -1,11 +1,14 @@
 from fastapi import FastAPI, HTTPException
 from database import get_job,get_jobs,create_job
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Literal
 
 class JobIn(BaseModel):
-    company: str
-    role: str
-    status : str
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    company: str = Field(min_length=1, max_length=100)
+    role: str = Field(min_length=1, max_length=100)
+    status : Literal["Saved", "Applied", "Interview Scheduled", "Offer Received", "Rejected"]= "Applied" 
 
 
 app = FastAPI()

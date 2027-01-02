@@ -11,9 +11,9 @@ def get_jobs():
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
         return conn.execute("SELECT * FROM jobs ORDER BY id;").fetchall()
 
-def get_job(id):
+def get_job(job_id):
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
-        return conn.execute("SELECT * FROM jobs WHERE id = %s", (id,)).fetchone()
+        return conn.execute("SELECT * FROM jobs WHERE id = %s", (job_id,)).fetchone()
 
 def create_job(job):
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
