@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from database import get_jobs
+from database import get_job,get_jobs
 
 
 app = FastAPI()
@@ -15,8 +15,9 @@ def return_jobs():
 
 @app.get("/jobs/{job_id}")
 def return_job(job_id : int):
-    if get_jobs(job_id):
-        return get_jobs(job_id)
+    job = get_job(job_id)
+    if job:
+        return job
     raise HTTPException(status_code=404, detail="Job not found")
         
 
