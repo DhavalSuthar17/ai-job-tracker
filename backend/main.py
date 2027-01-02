@@ -38,8 +38,8 @@ def add_job(job : JobIn):
     return create_job(job)
 
 @app.patch("/jobs/{job_id}")
-def update_job(job_id: int, status: JobStatus):
-    updated_job = update_status(job_id, status)
+def update_job(job_id: int, update: JobStatus):
+    updated_job = update_status(job_id, update.status)
     if updated_job:
         return updated_job
     raise HTTPException(status_code=404, detail="Job not found")
