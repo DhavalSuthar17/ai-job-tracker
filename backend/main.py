@@ -15,8 +15,8 @@ def home():
 
 @app.get("/jobs")
 def return_jobs():
-    jobs = get_jobs()
-    return jobs
+    return get_jobs()
+    
 
 @app.get("/jobs/{job_id}")
 def return_job(job_id : int):
