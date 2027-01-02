@@ -50,7 +50,7 @@ def job_delete(job_id : int):
     try: 
         deleted_job = delete_job(job_id)
     except ForeignKeyViolation:
-        raise HTTPException(status_code=409, detail="Job has interview")
+        raise HTTPException(status_code=409, detail="Job has interview, Deleter them first!")
     if deleted_job is None:
         raise HTTPException(status_code=404, detail="Job not found")
     return deleted_job
